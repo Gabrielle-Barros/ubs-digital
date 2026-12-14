@@ -7,3 +7,13 @@ CREATE TABLE ubs_servico (
 
     CONSTRAINT uq_ubs_servico UNIQUE (ubs_id, servico_id)
 );
+-- Serviços oferecidos pela UBS Nova União
+
+INSERT INTO ubs_servico (ubs_id, servico_id)
+SELECT
+    u.id,
+    s.id
+FROM ubs u
+CROSS JOIN servico s
+WHERE u.nome = 'UBS Nova União'
+ON CONFLICT (ubs_id, servico_id) DO NOTHING;

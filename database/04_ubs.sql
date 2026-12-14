@@ -22,3 +22,24 @@ CREATE TABLE ubs (
     CONSTRAINT ck_ubs_cep
         CHECK (cep ~ '^[0-9]{8}$')
 );
+
+-- Cadastro da UBS piloto
+
+INSERT INTO ubs (
+    nome,
+    logradouro,
+    numero,
+    bairro,
+    municipio,
+    uf,
+    cep
+)
+VALUES (
+    'UBS Nova União',
+    'Rua João Francisco Alves',
+    's/n',
+    'Mangabeira',
+    'João Pessoa',
+    'PB',
+    '58057590'
+);
